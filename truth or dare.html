@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Very Naughty Truth or Dare</title>
+<style>
+  body {
+    background-color: #000;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+    padding: 50px;
+    overflow-x: hidden;
+  }
+
+  h1 {
+    font-size: 4em;
+    background: linear-gradient(45deg, red, white, blue);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    text-shadow: 0 0 30px red;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0% { text-shadow: 0 0 10px red; }
+    50% { text-shadow: 0 0 25px white; }
+    100% { text-shadow: 0 0 10px blue; }
+  }
+
+  .container {
+    margin-top: 60px;
+  }
+
+  .btn {
+    background: none;
+    border: 2px solid red;
+    color: white;
+    padding: 15px 45px;
+    margin: 15px;
+    font-size: 1.6em;
+    border-radius: 10px;
+    cursor: pointer;
+    position: relative;
+    transition: 0.4s;
+    box-shadow: 0 0 20px red;
+    animation: glow 3s infinite alternate;
+  }
+
+  @keyframes glow {
+    from { box-shadow: 0 0 10px red, 0 0 20px red; }
+    to { box-shadow: 0 0 20px blue, 0 0 40px blue; }
+  }
+
+  .btn:hover {
+    color: #fff;
+    transform: scale(1.1);
+  }
+
+  .text-box {
+    margin-top: 40px;
+    font-size: 1.4em;
+    font-weight: bold;
+    color: #ff4040;
+    min-height: 60px;
+    transition: all 0.5s ease-in-out;
+  }
+
+  .answer-box {
+    margin-top: 30px;
+  }
+
+  input[type="text"] {
+    padding: 12px;
+    width: 60%;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1em;
+    outline: none;
+    color: white;
+    background-color: #111;
+    box-shadow: 0 0 10px red inset;
+    text-align: center;
+    transition: 0.3s;
+  }
+
+  input[type="text"]:focus {
+    box-shadow: 0 0 20px blue inset;
+  }
+
+  #submitBtn {
+    background-color: red;
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 8px;
+    font-size: 1em;
+    margin-left: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 0 10px red;
+  }
+
+  #submitBtn:hover {
+    background-color: blue;
+    transform: scale(1.05);
+    box-shadow: 0 0 20px blue;
+  }
+
+  #answerDisplay {
+    margin-top: 25px;
+    font-size: 1.2em;
+    color: #0ff;
+    text-shadow: 0 0 10px red;
+  }
+
+  audio {
+    margin-top: 40px;
+    filter: drop-shadow(0 0 10px red);
+  }
+</style>
+</head>
+<body>
+
+<h1>Truth or Dare</h1>
+
+<div class="container">
+  <button class="btn" onclick="getTruth()">Truth</button>
+  <button class="btn" onclick="getDare()">Dare</button>
+
+  <div class="text-box" id="resultBox">Click a button to get your challenge...</div>
+
+  <div class="answer-box">
+    <input type="text" id="answerInput" placeholder="Type your answer or response here...">
+    <button id="submitBtn" onclick="submitAnswer()">Submit</button>
+    <div id="answerDisplay"></div>
+  </div>
+
+  <audio id="bgMusic" controls loop autoplay>
+    <source src="https://cdn.pixabay.com/download/audio/2023/04/01/audio_04a1f1c3a8.mp3?filename=fun-beat-142572.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+</div>
+
+<script>
+const truths = [
+  "What’s the most embarrassing thing you’ve ever done?",
+  "Who was your first crush?",
+  "What’s one secret you’ve never told anyone?",
+  "Have you ever lied to get out of trouble?",
+  "What’s your biggest guilty pleasure?"
+];
+
+const dares = [
+  "Do your best dance move for 10 seconds.",
+  "Say the alphabet backward.",
+  "Send a funny emoji to the last person you texted.",
+  "Talk in a silly voice for the next 2 rounds.",
+  "Do 10 push-ups right now."
+];
+
+let currentChallenge = "";
+
+function getTruth() {
+  const randomTruth = truths[Math.floor(Math.random() * truths.length)];
+  currentChallenge = randomTruth;
+  showChallenge("Truth: " + randomTruth);
+}
+
+function getDare() {
+  const randomDare = dares[Math.floor(Math.random() * dares.length)];
+  currentChallenge = randomDare;
+  showChallenge("Dare: " + randomDare);
+}
+
+function showChallenge(text) {
+  const resultBox = document.getElementById("resultBox");
+  resultBox.style.opacity = 0;
+  setTimeout(() => {
+    resultBox.textContent = text;
+    resultBox.style.opacity = 1;
+  }, 300);
+}
+
+function submitAnswer() {
+  const input = document.getElementById("answerInput").value.trim();
+  const display = document.getElementById("answerDisplay");
+  if (input === "") {
+    display.innerHTML = "Please type something before submitting 😏";
+  } else {
+    display.innerHTML = `You answered: <span style="color:red;">${input}</span>`;
+  }
+  document.getElementById("answerInput").value = "";
+}
+</script>
+
+</body>
+</html>
